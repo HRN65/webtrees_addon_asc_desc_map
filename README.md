@@ -45,7 +45,7 @@ You can turn each module off, or choose who may see it, in the control panel und
 
 ## Privacy
 
-- The privacy rules of webtrees apply. Whatever a visitor may not see is not sent to the browser.
+- The privacy rules of webtrees apply. Whatever a visitor may not see is not sent to the browser. If webtrees is set to show private relationships, a visitor can tell that a hidden person exists between two others.
 - The background map comes from the map provider you chose in webtrees, as with the other maps in webtrees.
 - To tell you about new versions, webtrees reads the file `latest-version.txt` of this project from GitHub.
 
