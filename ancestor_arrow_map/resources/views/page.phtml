@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+use Fisharebest\Webtrees\Tree;
+use Fisharebest\Webtrees\View;
+
+/**
+ * @var array<string,mixed> $config
+ * @var string              $css
+ * @var string              $js
+ * @var string              $title
+ * @var Tree                $tree
+ */
+
+?>
+
+<?php View::push('styles') ?>
+<link rel="stylesheet" href="<?= e($css) ?>">
+<?php View::endpush() ?>
+
+<h2 class="wt-page-title" id="vk-titel"><?= $title ?></h2>
+
+<div class="vk" id="vk">
+    <div class="vk-leiste d-print-none">
+        <div class="vk-feld vk-feld-person">
+            <label for="vk-person"><?= I18N::translate('Individual') ?></label>
+            <?php /* Empty at first, map.js fills in the main person. */ ?>
+            <?= view('components/select-individual', ['name' => 'vk-person', 'individual' => null, 'tree' => $tree, 'required' => true]) ?>
+        </div>
+
+        <div class="vk-feld">
+            <label for="vk-gen"><?= I18N::translate('Generations') ?></label>
+            <div class="vk-gen">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="vk-weniger" aria-label="<?= e(I18N::translate('Fewer generations')) ?>">−</button>
+                <input type="range" id="vk-gen" min="1" max="4" value="4" step="1">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="vk-mehr" aria-label="<?= e(I18N::translate('More generations')) ?>">+</button>
+                <output id="vk-gen-zahl" for="vk-gen">4</output>
+            </div>
+        </div>
+
+        <label class="vk-ersatz" id="vk-ersatz-feld" hidden><input type="checkbox" id="vk-ersatz" checked> <span></span></label>
+    </div>
+
+    <p class="vk-hinweis">
+        <span id="vk-stand" role="status"></span>
+        <span id="vk-mehr-hinweis" hidden></span>
+        <?= e($erklaerung) ?>
+    </p>
+
+    <div class="vk-rahmen wt-fullscreen-container">
+        <div class="vk-kartenfeld">
+            <div id="vk-karte" class="vk-karte wt-map" dir="ltr"></div>
+            <nav id="vk-pfad" class="vk-pfad" aria-label="<?= e(I18N::translate('Previous main persons')) ?>" hidden></nav>
+        </div>
+        <div class="vk-seite">
+            <div class="vk-auswahl" id="vk-auswahl" hidden>
+                <button type="button" class="btn btn-primary btn-sm" id="vk-alle"></button>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="vk-haupt"></button>
+            </div>
+            <div id="vk-liste"></div>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="vk-config"><?= json_encode($config, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+
+<?php View::push('javascript') ?>
+<script src="<?= e($js) ?>"></script>
+<?php View::endpush() ?>
