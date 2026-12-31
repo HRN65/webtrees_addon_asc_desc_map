@@ -19,7 +19,7 @@ return [
     '%1$s of %2$s on the map' => '%1$s av %2$s på kartet',
     'down to generation no. %s' => 'ned til %s generasjon',
     'In between, someone has no place.' => 'I mellom er det noen som mangler sted.',
-    'There are later descendants, too many for one map. To see them, make someone of generation no. %s the main person.' => 'Es gibt noch spätere Nachfahren, zu viele für eine Karte. Um sie zu sehen, mach jemanden aus der %s Generation zur Hauptperson.',
+    'There are later descendants, too many for one map. To see them, make someone of generation no. %s the main person.' => 'Det finnes senere etterkommere, for mange for ett kart. For å se dem, sett noen fra generasjon %s som startperson.',
     'Loading the descendants…' => 'Laster etterkommere …',
     'Closest generations only. Zoom in to see all arrows.' => 'Kun nærmeste generasjoner. Zoom inn for å se alle pilene.',
     'Line to %s' => 'Linje til %s',
