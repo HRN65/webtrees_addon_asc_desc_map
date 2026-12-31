@@ -17,7 +17,7 @@ return [
     '%s ancestors' => '%s aner',
     'Click to zoom in' => 'Klikk for å zoome inn',
     '%1$s of %2$s on the map' => '%1$s av %2$s på kartet',
-    'back to generation no. %s' => 'tilbake til generasjon %s',
+    'back to generation no. %s' => 'tilbake til %s generasjon',
     'In between, someone has no place.' => 'I mellom er det noen som mangler sted.',
     'There are earlier ancestors, too many for one map. To see them, make someone of generation no. %s the main person.' => 'Det finnes tidligere aner, men for mange til å vise på kartet. For å se disse, sett noen fra generasjon %s til startperon.',
     'Loading the ancestors…' => 'Aner lastes …',
